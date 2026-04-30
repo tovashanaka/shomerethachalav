@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תודה! המדריך בדרך אלייך ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-primary: #C85A7C;
+            --rose-light: #E8A5B8;
+            --rose-lighter: #F5D5E0;
+            --cream: #FFF8F3;
+            --white: #FFFFFF;
+            --text-dark: #2D2D2D;
+            --shadow: rgba(200, 90, 124, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--rose-lighter) 50%, var(--rose-light) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* רקע מעניין עם עיגולים */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(200, 90, 124, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(232, 165, 184, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 60px 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px var(--shadow);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .success-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, var(--rose-primary), var(--rose-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            animation: bounce 1s ease-in-out;
+            box-shadow: 0 10px 40px rgba(200, 90, 124, 0.3);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--rose-primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeIn 0.8s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            font-weight: 400;
+            animation: fadeIn 0.8s ease-out 0.5s both;
+        }
+
+        .message {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+            animation: fadeIn 0.8s ease-out 0.7s both;
+        }
+
+        .guide-preview {
+            width: 200px;
+            height: auto;
+            margin: 30px auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 0.8s ease-out 0.9s both;
+        }
+
+        .next-steps {
+            background: linear-gradient(135deg, var(--rose-lighter), var(--white));
+            padding: 30px;
+            border-radius: 20px;
+            margin: 40px 0;
+            border: 2px solid var(--rose-light);
+            animation: fadeIn 0.8s ease-out 1.1s both;
+        }
+
+        .next-steps h2 {
+            font-size: 1.8rem;
+            color: var(--rose-primary);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .steps-list {
+            text-align: right;
+            list-style: none;
+            padding: 0;
+        }
+
+        .steps-list li {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            padding-right: 35px;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .steps-list li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--rose-primary);
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--rose-primary), var(--rose-light));
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(200, 90, 124, 0.3);
+            animation: fadeIn 0.8s ease-out 1.3s both, pulse 2s ease-in-out infinite;
+            margin-top: 20px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(200, 90, 124, 0.4);
+        }
+
+        .footer-note {
+            margin-top: 40px;
+            font-size: 1.1rem;
+            color: #666;
+            animation: fadeIn 0.8s ease-out 1.5s both;
+        }
+
+        .logo {
+            width: 120px;
+            margin: 30px auto 0;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 40px 25px;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .message {
+                font-size: 1.1rem;
+            }
+
+            .success-icon {
+                width: 100px;
+                height: 100px;
+                font-size: 50px;
+            }
+
+            .guide-preview {
+                width: 150px;
+            }
+
+            .next-steps h2 {
+                font-size: 1.5rem;
+            }
+
+            .steps-list li {
+                font-size: 1.1rem;
+            }
+
+            .cta-button {
+                padding: 18px 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">✨</div>
+        
+        <h1>תודה רבה!</h1>
+        
+        <p class="subtitle">המדריך שלך בדרך אלייך 💌</p>
+        
+        <p class="message">
+            שמחנו להכיר אותך! 
+            <br>
+            המדריך המלא "איך תדעי שהמחזור והפוריות מעבר לפינה?" 
+            <br>
+            כבר נשלח לתיבת המייל שלך.
+        </p>
+
+        <img src="guide-cover.png" class="guide-preview" alt="מדריך סימני פוריות">
+
+        <div class="next-steps">
+            <h2>מה הלאה? 🌸</h2>
+            <ul class="steps-list">
+                <li>תוך 5 דקות יגיע לתיבת המייל המדריך המלא בפורמט PDF</li>
+                <li>המדריך כולל כלים מעשיים לזיהוי החזרה לפוריות</li>
+                <li>בינתיים, אם את רוצה ללמוד עוד על הנקה נכונה...</li>
+            </ul>
+        </div>
+
+        <a href="landing-page.html" class="cta-button">
+            💝 גלי את הקורס "שומרת החלב"
+        </a>
+
+        <p class="footer-note">
+            לא קיבלת את המדריך? בדקי בתיקיית ספאם או כתבי אלינו במייל
+            <br>
+            <strong>tovashanaka@gmail.com</strong>
+        </p>
+
+        <img src="data:image/png;base64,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" class="logo" alt="Tova Logo">
+    </div>
+
+    <script>
+        // אנימציה פשוטה של fade in
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.style.opacity = '0';
+            setTimeout(function() {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
